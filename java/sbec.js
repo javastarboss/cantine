@@ -28,7 +28,7 @@ function hideLoading(){
       loader.classList.add('hidden');
       setTimeout(()=> loader.remove(), 300)
     }
-  }, 8000);
+  }, 12000);
 }
 
 const he = document.querySelector('.sbec-header-right-section');
