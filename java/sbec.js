@@ -26,7 +26,7 @@ function hideLoading(){
     if(loader) {
       loader.style.display = "none";
       loader.classList.add('hidden');
-      setTimeout(()=> loader.remove(), 300)
+      setTimeout(()=> loader.remove(), 1000)
     }
   }, 1800);
 }
