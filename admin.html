@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feeding Payment</title>
+<link rel="icon" href="images1/iconss/sbeclogo.png" type="image/png">
+<link rel="stylesheet" href="admin.css">
+<script src="https://unpkg.com/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+
+<h1 id="loadding-screen">
+  <span id="one">H</span>
+  <span id="two">E</span>
+  <span id="three">L</span>
+  <span id="four">L</span>
+  <span id="five">O</span>
+  <div class="all" style="margin-left: 8px;"></div>
+  <span id="six">F</span>
+  <span id="seven">O</span>
+  <span id="eight">O</span>
+  <span id="nine">D</span>
+  <div class="all" style="margin-left: 8px;"></div>
+  <span id="ten">A</span>
+  <span id="eleven">D</span>
+  <span id="twelive">M</span>
+  <span id="thirteen">I</span>
+  <span id="forteen">N</span>
+  <span id="fifteen">'</span>
+  <span id="fifteen">S</span>
+</h1>
+ 
+<style>
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="top">
+    <h1>Feeding Payment</h1>
+    <img src="images1/iconss/sbeclogo.png" alt="logo">
+  </div>
+
+  <div class="controls">
+    <button id="print-all-btn btns neon-pulse" class=" btns neon-pulse">Coupons</button>
+    <a href="history.html"><button class=" btns neon-pulse" id="user-history">History</button></a>
+    <button onclick="processBulkImageUpload()" class=" btns neon-pulse">File</button>
+    <a href="user.html"><button class=" btns neon-pulse">Users Info</button></a>
+  </div>
+</div>
+
+<script type="module" src="cart/order.js"></script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAgcibxEec8dwJb4TZuQrmeoUM3pjylrBk",
+  authDomain: "food-canteen-app-77e31.firebaseapp.com",
+  projectId: "food-canteen-app-77e31"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth();
+const stores = getFirestore(app);
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    const userDocRef = doc(stores, 'users', user.uid);
+    const userDoc = await getDoc(userDocRef);
+    if (userDoc.exists()) {
+      document.body.style.display = "block";
+      const cart = userDoc.data().cart;
+      if (typeof display === "function") display(cart);
+    } else {
+      window.location.href = 'adminlogin.html';
+    }
+  } else {
+    window.location.href = 'adminlogin.html';
+  }
+});
+</script>
+
+</body>
+</html>

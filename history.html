@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <link rel="icon" href="images1/iconss/sbeclogo.png" type="image/png">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History</title>
+</head>
+<style>
+#header {
+ position: relative;
+  align-items: center;
+  justify-content: space-between; 
+text-align: center;
+  height: 90px;
+  text-align: center;
+  z-index: 9;
+   top: 0;
+  left: 0;
+  right: 0;
+  background-color: rgb(255, 196, 0);  padding: 0 15px; /* Adds a little breathing room on the sides */
+}
+.img{
+  text-align: center;
+  position: absolute;
+  left: 0; right: 0;
+  scale: 0.7;
+  top: -24px;
+}
+#rel {
+  position: relative;
+  flex: 1; 
+  max-width: 600px; 
+}#main-body{
+padding: 0px;
+z-index: 9;
+}.user{
+  text-align: center;
+}
+
+
+.history-title{
+  text-align: center;
+}
+#input {
+  width: 170%;
+  padding: 10px 10px 10px 45px; 
+  text-align: left;
+  border-radius: 10px;
+  box-sizing: border-box; 
+  border: none;
+  margin-left: 200px;
+}.print{
+ z-index: 1;
+  background-color: rgb(204, 203, 203);
+  color: #050404;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  align-items: center;
+
+  justify-content: center;
+  min-width: 100px;
+  transition: scale 0.15s ease;
+  border-bottom: 5px solid rgb(6, 255, 255);
+ 
+  font-size: 16px;
+}.print:hover{
+  opacity: 0.6;
+}.print:active{
+  scale: calc(0.8);
+}.load{
+text-align: center;
+
+font-size: 50px;
+z-index: 1;
+}@media (max-width: 425px){
+  #container{
+    scale: 0.67;
+margin-left: -110px;
+margin-bottom:200px;
+  }#main-body{
+margin-top: -100px
+  }
+;
+}@media (max-width: 375px){
+#header{
+  margin-right: -20px;
+} #container{
+    margin-left: -110px;
+    scale: 0.6;}
+
+}@media (max-width: 320px){
+#header{
+  margin-right: -20px;
+} #container{
+    margin-right: -20px;
+    scale: 0.6;}
+
+}
+</style>
+<div id="header">
+ <a href="admin.html"> <div class="img"> <img src="images1/iconss/sbeclogo.png"> </div></a>
+
+</div>
+
+<div id="main-body">
+  <div id="container">
+
+  </div>
+</div>
+<div class="load">.......</div>
+<script type="module" src="java/history.js"></script>
+<body>
+   
+</body>
+</html>

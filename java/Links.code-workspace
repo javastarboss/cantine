@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "../../../../../Links"
+		},
+		{
+			"path": "../../../../../Downloads/javascript-amazon-project-main/javascript-amazon-project-main"
+		},
+		{
+			"path": "D:/sbec-food-cantine-main"
+		},
+		{
+			"path": "D:/sbec-food-cantine-main/sbec-food-cantine-main"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "sbec-food-cantine-main",
+		"liveServer.settings.port": 5501
+	}
+}

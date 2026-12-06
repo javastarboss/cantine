@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aunt</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+.dedication {
+  background: #12111c;
+  text-align: center;
+}
+
+.dedication-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.dedication h2 {
+  font-size: 40px;
+  margin: 20px 0;
+  color: #c4b5fd;
+}
+
+.dedication .intro {
+  color: #aaa5b8;
+  margin-bottom: 35px;
+}
+
+.message-card {
+  background: #1b1929;
+  border: 1px solid #39304f;
+  padding: 30px;
+  padding-bottom: 400px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+.message-card h3 {
+  color: #c4b5fd;
+  margin-bottom: 55px;
+}
+
+#messagePreview {
+  color: #ddd7ea;
+  white-space: pre-wrap;
+  margin-bottom: 20px;
+ 
+}
+
+#myWords {
+  width: 100%;
+  background: #100f18;
+  color: white;
+  border: 1px solid #51436e;
+  border-radius: 10px;
+  padding: 15px;
+  font: inherit;
+  resize: vertical;
+  margin-bottom: 18px;
+}
+
+#saveStatus {
+  color: #a78bfa;
+  margin-top: 12px;
+}
+
+.message-display {
+
+  min-height: 180px;
+  padding: 20px;
+  background: #100f18;
+  color: #ddd7ea;
+  border: 1px solid #51436e;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  text-align: left;
+  line-height: 1.8;
+}.btn{
+   padding: 10px 20px;
+   align-content: center;
+   text-align: center;
+   justify-content: center;
+color: #ddd7ea;
+   background-color: #51436e;
+   border: #39304f  3px solid;
+      transition: 0.15s ease scale;
+
+scale: 1;
+}.btn:active{
+   scale: 0.6;
+}
+</style>
+</head>
+<body>
+
+<section class="dedication" id="dedication">
+  <div class="dedication-content">
+    <span class="tag">A Special Dedication</span>
+
+    <h2> To My Aunt ❤️</h2>
+
+    <p class="intro">
+   
+      This little space is dedicated to someone special.
+    </p>
+
+    <div class="message-card">
+      <h3>Message to you</h3>
+
+    
+
+     <div class="message-display" id="messagePreview">
+Losing you so soon, made my heart ache. I never imagined That one day I would have to remember you through photos, memories and the little moments we once shared. There are days when I wish I could hear your voice again, sit beside you and tell you everything happening in my life. I may noT be able to see you anymore, but the love, kindness and memories you left behind will always remain with me. Time may pass, but you will never become just a memory to me. You will always be someone special, someone I wish I had a little more time with........ Rest peacefully Aunt.
+</div>
+ <a href="login.html"> <button class="btn" onclick="saveWords()">
+        Exit❕
+      </button></a>
+
+
+      <p id="saveStatus"></p>
+    </div>
+  </div>
+    <video class="h" id="hee" src="media/sad.mp3"  autoplay loop  width="0" height="0%"></video>
+</section>
+
+  <script src="script.js"></script>
+</body>
+</html>
