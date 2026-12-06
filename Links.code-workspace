@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Links"
+		},
+		{
+			"path": ".."
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "sbec-food-cantine-main"
+	}
+}
