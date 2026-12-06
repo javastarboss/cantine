@@ -26,9 +26,9 @@ function hideLoading(){
     if(loader) {
       loader.style.display = "none";
       loader.classList.add('hidden');
-      setTimeout(()=> loader.remove(), 1000)
+      setTimeout(()=> loader.remove(), 300)
     }
-  }, 1800);
+  }, 8000);
 }
 
 const he = document.querySelector('.sbec-header-right-section');
