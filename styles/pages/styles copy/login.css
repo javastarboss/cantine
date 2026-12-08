@@ -147,31 +147,38 @@ text-align: center;position: fixed; font-weight: 800;font-size:20px; left:510px;
     margin-top: 130px;
   }.img{
     scale: 2;
+    left: 900px
   }.text{
-    scale:1.6
+    scale:1.6;
+left: 1050px;
   }
-@media(max-width: 1300px){
+@media(max-width: 1440px){
   .head{
     left:320px;
   }
   .main-container{
     left:300px;
+    scale: 1.5;
+     top: 100px
   }.robot{
     left:450px;}
  .img{
     top: 160px;
-    left: 600px;
+    left: 700px;
      max-width:800px;
-     scale: 1
+     scale: 1.2
   }.robot{
     left:350px;
-    scale:0.3;
+    scale:0.5;
     top: -200px
   }.text{
-    left: 620px;
+    left: 720px;
     right:0;
     top:200px;
     scale: 1
+  }.students{
+left: 330px;
+ bottom: 400px
   }
 
 
@@ -186,8 +193,8 @@ text-align: center;position: fixed; font-weight: 800;font-size:20px; left:510px;
      max-width:800px;
   }.robot{
     left:350px;
-    scale:0.3;
-    top: -200px
+    scale:0.5;
+    top: 0px
   }.text{
     left: 620px;
     right:0;
@@ -197,7 +204,7 @@ text-align: center;position: fixed; font-weight: 800;font-size:20px; left:510px;
   }.students {
      left: 330px;
     scale: 0.9;
-    bottom: 500px;
+    bottom: 200px;
   }
     
   
@@ -271,9 +278,9 @@ opacity:1
 .robot{
   top: -50px
 }.students {
-     left: 120px;
+     left: 130px;
     scale: 0.9;
-    bottom: 200px;
+    bottom: 150px;
   }
     
 }
@@ -305,10 +312,10 @@ opacity:1
   }@media(max-width: 320px){
 .main-container{
     top: 60px;
-    left: 10px;
+    left: -10px;
     scale:0.69; 
   }.head{
-  left: 30px;
+  left: 10px;
     scale: 0.8;
   }
   }
@@ -349,7 +356,7 @@ opacity:1
 .students {
      left: 77px;
     scale: 0.7;
-    bottom: 250px;
+    bottom: 320px;
   }
     }
 
