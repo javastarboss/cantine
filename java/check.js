@@ -1,6 +1,5 @@
 // cart.js
-
-import { initUserTimers, timersMap, deleteTimerDoc } from './timers.js';
+import { initUserTimers, timersMap, deleteTimerDoc, updateAllTimerElements } from './timers.js';
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
@@ -24,15 +23,15 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth();
 const db = getFirestore(app);
 
-function hideLoading(){
-  setTimeout(()=>{
-    const loader = document.getElementById("loading-screen")
-    if(loader) {
+function hideLoading() {
+  setTimeout(() => {
+    const loader = document.getElementById("loading-screen");
+    if (loader) {
       loader.style.display = "none";
       loader.classList.add('hidden');
-      setTimeout(()=> loader.remove(), 300)
+      setTimeout(() => loader.remove(), 300);
     }
-  }, 1300)
+  }, 1300);
 }
 
 // MAIN FLOW
@@ -49,31 +48,33 @@ onAuthStateChanged(auth, async (user) => {
 
     if (docSnap.exists()) {
       const cart = docSnap.data().cart || [];
-      displayFullCart(cart);
+      await displayFullCart(cart);
     }
   } else {
     window.location.href = "login.html";
   }
 });
 
-function Loading(){
-  setTimeout(()=>{
-    const loader = document.getElementById("loading-screen")
-    if(loader) {
+function Loading() {
+  setTimeout(() => {
+    const loader = document.getElementById("loading-screen");
+    if (loader) {
       loader.style.display = "none";
       loader.classList.add('hidden');
-      setTimeout(()=> loader.remove(), 300)
+      setTimeout(() => loader.remove(), 300);
     }
-  }, 1300)
+  }, 1300);
 }
 
 async function displayFullCart(cart) {
   const container = document.querySelector('.order-summary');
+  if (!container) return;
+
   let contain = "";
 
   const him = document.getElementById('text');
   const scales = matchMedia('(max-width: 530px)');
-  if(scales.matches && him) him.style.display='none';
+  if (scales.matches && him) him.style.display = 'none';
 
   const user = auth.currentUser;
   let userName = "Anonymous";
@@ -83,9 +84,10 @@ async function displayFullCart(cart) {
     if (docSnap.exists()) {
       const data = docSnap.data();
       userName = data.name || "Anonymous";
-    }else {
-    window.location.href='login.html';
-  }
+    } else {
+      window.location.href = 'login.html';
+      return;
+    }
   }
 
   let zero = 0;
@@ -101,7 +103,7 @@ async function displayFullCart(cart) {
     if (!matchingfood) continue;
 
     const deliveryOptionId = inner.deliveryOptionId;
-    let deliveryOption = deliveryOptions.find(o => o.id === deliveryOptionId) || deliveryOptions[0] || { deliveryDays: 0 };
+    const deliveryOption = deliveryOptions.find(o => o.id === deliveryOptionId) || deliveryOptions[0] || { deliveryDays: 0 };
 
     const today = dayjs();
     const deliveryDate = today.add(deliveryOption.deliveryDays, 'days');
@@ -109,23 +111,23 @@ async function displayFullCart(cart) {
 
     // initialTimerText: use inner.timerId (unique per cart item)
     let initialTimerText = '00:30:00';
-    const timerId = inner.timerId || ''; // may be undefined
-    if (timerId && timersMap && timersMap[timerId]) {
+    const timerId = inner.timerId || '';
+    if (timerId && timersMap && typeof timersMap[timerId] === 'number') {
       const nowUnix = dayjs().unix();
       let left = timersMap[timerId] - nowUnix;
       if (left < 0) left = 0;
-     
+
       const mm = String(Math.floor((left % 3600) / 60)).padStart(2, '0');
       const ss = String(left % 60).padStart(2, '0');
-      initialTimerText = `:${mm}:${ss}`;
+      const hh = String(Math.floor(left / 3600)).padStart(2, '0');
+      initialTimerText = `${hh}:${mm}:${ss}`;
     }
 
-    // container includes timer-id in classes & data attributes so timers.js can find the exact element(s)
     const containerClass = timerId ? `js-cart-item-container-${timerId}` : `js-cart-item-container-${matchingfood.save}`;
 
     contain += `
       <div class="cart-item-containers ${containerClass}" style="background-image: url(media/no4.jpg); background-repeat: no-repeat;background-size: 100%">
-      <div class="timer" data-timer-id="${timerId}" data-food="${matchingfood.save}">${initialTimerText}</div>
+        <div class="timer" data-timer-id="${timerId}" data-food="${matchingfood.save}">${initialTimerText}</div>
         <div class="delivery-date">Ordered for: <span class='date'> ${dateString}</span></div>
         <div class="cart-item-details-grid">
           <img class="product-image" src="${matchingfood.Image}">
@@ -134,7 +136,7 @@ async function displayFullCart(cart) {
             <div class="product-price">D${matchingfood.price}</div>
             <div class="product-quantity">
               <span>Quantity: <span class="quantity-label">${inner.quantity}</span></span>
-              <button class="delete-quantity-link btn btns neon-pulse" data-timer-id="${timerId || ''}" data-food="${matchingfood.name}" style='background-color: rgb(9, 253, 9);  border-bottom: solid white 3px;'>Delete</button>
+              <button class="delete-quantity-link btn btns neon-pulse" data-timer-id="${timerId || ''}" data-food="${matchingfood.name}" style='background-color: rgb(9, 253, 9); border-bottom: solid white 3px;'>Delete</button>
             </div>
           </div>
           <div class="reaction-options">
@@ -146,7 +148,7 @@ async function displayFullCart(cart) {
       </div>`;
   }
 
-  function deliveryOptionsHtml (matchingfood, inner) {
+  function deliveryOptionsHtml(matchingfood, inner) {
     let html = '';
     deliveryOptions.forEach((deliveryOption) => {
       const today = dayjs();
@@ -165,13 +167,17 @@ async function displayFullCart(cart) {
   }
 
   container.innerHTML = contain;
+  updateAllTimerElements();
   paymentsummary(cart);
   attachDeleteButtons();
   attachUpdateButtons();
   reverse();
+}
 
-  // reattach listeners for newly inserted DOM (delivery change listener)
-  container.addEventListener('change', async (e) => {
+// Attached once so re-rendering the cart does not stack duplicate listeners
+const orderSummaryEl = document.querySelector('.order-summary');
+if (orderSummaryEl) {
+  orderSummaryEl.addEventListener('change', async (e) => {
     const input = e.target;
     if (!input || input.tagName !== 'INPUT' || input.type !== 'radio') return;
     const optionWrapper = input.closest('.js-delivery-options');
@@ -185,7 +191,7 @@ async function displayFullCart(cart) {
         const userRef = doc(db, "users", auth.currentUser.uid);
         const snap = await getDoc(userRef);
         const newCart = snap.exists() ? (snap.data().cart || []) : [];
-        displayFullCart(newCart);
+        await displayFullCart(newCart);
       }
     } catch (err) {
       console.error("Error updating delivery option:", err);
@@ -211,13 +217,11 @@ function attachDeleteButtons() {
         const currentCart = data.cart || [];
         const currentMoney = data.money || 0;
 
-        // find cart item index to delete: first matching by timerId if set, else match by save/name
         let indexToDelete = -1;
         if (timerId) {
           indexToDelete = currentCart.findIndex(item => item.timerId === timerId);
         }
         if (indexToDelete === -1) {
-          // fallback: match by save === foodNameToDelete OR by name matching
           indexToDelete = currentCart.findIndex(item => item.save === foodNameToDelete || getfood(item.save)?.name === foodNameToDelete);
         }
         if (indexToDelete === -1) {
@@ -227,45 +231,38 @@ function attachDeleteButtons() {
 
         const itemToDelete = currentCart[indexToDelete];
 
-        // Check timer state: if there is a timerId and it's expired -> block deletion
         if (itemToDelete.timerId) {
           const expiry = timersMap[itemToDelete.timerId];
           const now = dayjs().unix();
-          if (expiry && expiry <= now) {
+          if (typeof expiry === 'number' && expiry <= now) {
             alert('This item has reached its 30-Mins lock and cannot be deleted.');
-            return; // block delete
+            return;
           }
         }
 
-        // Proceed deletion: remove item and refund money
         const matchingFoodItem = food.find(f => f.name === itemToDelete.save) || getfood(itemToDelete.save) || null;
         const refundAmount = matchingFoodItem ? (matchingFoodItem.price * itemToDelete.quantity) : 0;
         const updatedCart = currentCart.filter((_, i) => i !== indexToDelete);
 
-        // Update Firestore: set new cart and money
         await setDoc(userRef, {
           cart: updatedCart,
           money: currentMoney + refundAmount,
           lastDeleteTime: Date.now()
         }, { merge: true });
 
-        // If the deleted item had a timer, remove timer doc too
         if (itemToDelete.timerId) {
           try {
             await deleteTimerDoc(itemToDelete.timerId, db, auth);
           } catch (e) {
-            // non-fatal, timer doc may have expired or already removed
             console.warn('Failed to delete timer doc after cart deletion', e);
           }
         }
 
-        // Update local timersMap (best-effort)
         if (itemToDelete.timerId && timersMap[itemToDelete.timerId]) {
           delete timersMap[itemToDelete.timerId];
         }
 
-        // re-render cart
-        displayFullCart(updatedCart);
+        await displayFullCart(updatedCart);
       } catch (error) {
         console.error("❌ Error during delete:", error);
         alert("❌ Error: " + error.message);
@@ -274,8 +271,7 @@ function attachDeleteButtons() {
   });
 }
 
-// other helpers (attachUpdateButtons, reverse, updateDeliveryDateUI) remain unchanged...
-function attachUpdateButtons() { /* same as before */ 
+function attachUpdateButtons() {
   document.querySelectorAll('.update-quantity-link').forEach((btn) => {
     btn.addEventListener('click', () => {
       const cartItem = btn.closest('.cart-item-containers');
@@ -284,14 +280,17 @@ function attachUpdateButtons() { /* same as before */
     });
   });
 }
-function reverse (){
-  document.querySelectorAll('.save-quantity-link ').forEach((reform)=>{
-    reform.addEventListener('click', ()=>{
-      const revert = reform.closest('.cart-item-containers')
-      revert.classList.add('link-primary')
+
+function reverse() {
+  document.querySelectorAll('.save-quantity-link').forEach((reform) => {
+    reform.addEventListener('click', () => {
+      const revert = reform.closest('.cart-item-containers');
+      if (!revert) return;
+      revert.classList.add('link-primary');
     });
   });
 }
+
 function updateDeliveryDateUI(save, deliveryOptionId) {
   const container = document.querySelector(`.js-cart-item-container-${save}`);
   if (!container) return;

@@ -9,7 +9,13 @@ import {
   updateDoc
 } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
 
-// ---- Firebase config (same as your other files) ----
+let cartQueue = Promise.resolve();
+
+function enqueueCartOperation(fn) {
+  const next = cartQueue.then(fn, fn);
+  cartQueue = next.catch(() => {});
+  return next;
+}
 const firebaseConfig = {
   apiKey: "AIzaSyAgcibxEec8dwJb4TZuQrmeoUM3pjylrBk",
   authDomain: "food-canteen-app-77e31.firebaseapp.com",
@@ -26,26 +32,40 @@ export let cart = [
  
 ];
 
-// ---- Add to cart (updates local cart and saves to Firestore) ----
-export async function addtocart(save, price = 0) {
-  // update local cart
-  let matchingItem = cart.find(item => item.save === save);
-  if (matchingItem) {
-    matchingItem.quantity += 1;
-  } else {
-    cart.push({ save, quantity: 1, price, deliveryOptionId: '1' });
-  }
 
-  // persist to Firestore (if user logged in)
-  const user = auth.currentUser;
-  if (!user) return; // offline/local only if not signed in
-  const userRef = doc(db, 'users', user.uid);
-  try {
-    await updateDoc(userRef, { cart: cart });
-  } catch (err) {
-    // if user doc doesn't exist, create it
-    await setDoc(userRef, { cart: cart }, { merge: true });
-  }
+
+// ---- Add to cart (updates local cart and saves to Firestore) ----
+export function addtocart(save, price = 0) {
+  return enqueueCartOperation(async () => {
+    const user = auth.currentUser;
+
+    if (!user) {
+      const matchingItem = cart.find(item => item.save === save);
+      if (matchingItem) {
+        matchingItem.quantity += 1;
+      } else {
+        cart.push({ save, quantity: 1, price, deliveryOptionId: '1' });
+      }
+      return cart;
+    }
+
+    const userRef = doc(db, 'users', user.uid);
+    const snap = await getDoc(userRef);
+    const latestCart = snap.exists() ? [...(snap.data().cart || [])] : [...cart];
+
+    const matchingItem = latestCart.find(item => item.save === save);
+    if (matchingItem) {
+      matchingItem.quantity += 1;
+    } else {
+      latestCart.push({ save, quantity: 1, price, deliveryOptionId: '1' });
+    }
+
+    await setDoc(userRef, { cart: latestCart }, { merge: true });
+
+    cart.length = 0;
+    latestCart.forEach(item => cart.push(item));
+    return latestCart;
+  });
 }
 
 // ---- Save current local cart to Firestore (helper) ----
